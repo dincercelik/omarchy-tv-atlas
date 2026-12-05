@@ -48,7 +48,10 @@ try {
     ["FileView", "property bool atomicWrites: false"],
   ]) {
     const target = path.join(directory, "Quickshell/Io", name + ".qml")
-    fs.writeFileSync(target, fs.readFileSync(target, "utf8").replace(/}\s*$/, property + "\n}"))
+    const stub = fs.readFileSync(target, "utf8")
+    const member = property.match(/^(?:signal|property \S+)\s+(\w+)/)[1]
+    if (new RegExp("\\b" + member + "\\b").test(stub)) continue
+    fs.writeFileSync(target, stub.replace(/}\s*$/, property + "\n}"))
   }
   fs.copyFileSync(new URL("../BarWidget.qml", import.meta.url), path.join(directory, "TvBar.qml"))
   fs.writeFileSync(path.join(directory, "tst_player_layout.qml"), `
