@@ -595,6 +595,7 @@ play_station() {
       --network-timeout=30
       --load-unsafe-playlists=no
       --load-scripts=no
+      --script-opts-append=osc-windowcontrols=no
       --volume="$(jq -r '(.volume // 70) | round' <<< "$saved_settings")"
       --volume-max=100
       --input-ipc-server="$socket"
