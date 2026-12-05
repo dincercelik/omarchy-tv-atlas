@@ -140,7 +140,7 @@ send_command() {
 load_playlist() {
   [[ -S $socket ]] || return 1
   # Wait for Lua execution while holding player.lock, so a later Stop stays later.
-  python3 - "$socket" "$1" "$max_ipc_bytes" <<'PY'
+  /usr/bin/python3 - "$socket" "$1" "$max_ipc_bytes" <<'PY'
 import json
 import socket
 import sys

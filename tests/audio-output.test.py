@@ -420,7 +420,7 @@ class AudioOutputTest(unittest.TestCase):
         binary = self.root / "bin"
         binary.mkdir()
         wrapper = binary / "mpv"
-        wrapper.write_text('''#!/usr/bin/env python3
+        wrapper.write_text('''#!/usr/bin/python3
 import os
 import sys
 arguments = [argument for argument in sys.argv[1:] if not argument.startswith("--playlist=")]

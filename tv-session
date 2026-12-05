@@ -31,7 +31,7 @@ cleanup() {
 trap cleanup EXIT INT TERM
 
 rm -f "$proxy_socket"
-setpriv --pdeathsig TERM python3 "$script_dir/tv-proxy" "${proxy_arguments[@]}" \
+setpriv --pdeathsig TERM /usr/bin/python3 "$script_dir/tv-proxy" "${proxy_arguments[@]}" \
   > "$runtime_dir/proxy.log" 2>&1 &
 proxy_pid=$!
 for _ in $(seq 1 100); do
