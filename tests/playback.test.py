@@ -5,6 +5,7 @@ import json
 import os
 from pathlib import Path
 import shutil
+import signal
 import socket
 import subprocess
 import tempfile
@@ -728,6 +729,54 @@ exec "$TV_ATLAS_TEST_REAL_STATE" "$@"
                 self.assertEqual(self.status_path.read_text(), previous)
         responder.join(timeout=5)
 
+
+    def test_output_discovery_stops_an_unbounded_capture(self):
+        binary = Path(self.directory.name) / "bin"
+        binary.mkdir()
+        pactl = binary / "pactl"
+        pactl.write_text('''#!/usr/bin/python3
+import os
+try:
+    while True:
+        os.write(1, b" " * 65536)
+except BrokenPipeError:
+    pass
+''')
+        pactl.chmod(0o700)
+        process = subprocess.Popen([str(PROJECT / "tv-player"), "outputs"],
+                                   env=dict(self.env, PATH=f"{binary}:{os.environ['PATH']}"),
+                                   stdout=subprocess.PIPE, stderr=subprocess.PIPE,
+                                   text=True, start_new_session=True)
+        try:
+            output, error = process.communicate(timeout=5)
+            self.assertEqual(process.returncode, 3)
+            self.assertEqual(output, "")
+            self.assertIn("Audio outputs are unavailable", error)
+        finally:
+            if process.poll() is None:
+                os.killpg(process.pid, signal.SIGKILL)
+                process.communicate()
+
+    def test_output_discovery_times_out_and_kills_a_stuck_capture(self):
+        binary = Path(self.directory.name) / "bin"
+        binary.mkdir()
+        marker = Path(self.directory.name) / "pactl.pid"
+        pactl = binary / "pactl"
+        pactl.write_text('''#!/usr/bin/python3
+import os, pathlib, signal, time
+signal.signal(signal.SIGTERM, signal.SIG_IGN)
+pathlib.Path(os.environ["TV_ATLAS_TEST_PACTL_PID"]).write_text(str(os.getpid()))
+time.sleep(60)
+''')
+        pactl.chmod(0o700)
+        result = subprocess.run([str(PROJECT / "tv-player"), "outputs"],
+                                env=dict(self.env, PATH=f"{binary}:{os.environ['PATH']}",
+                                         TV_ATLAS_TEST_PACTL_PID=str(marker)),
+                                capture_output=True, text=True, timeout=15)
+        self.assertEqual(result.returncode, 3)
+        self.assertIn("Audio outputs are unavailable", result.stderr)
+        status = Path("/proc", marker.read_text(), "stat")
+        self.assertTrue(not status.exists() or status.read_text().split()[2] == "Z")
 
 if __name__ == "__main__":
     unittest.main()

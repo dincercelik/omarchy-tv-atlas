@@ -375,7 +375,8 @@ adjust_volume() {
 
 list_outputs() {
   local sinks
-  sinks=$(pactl -f json list sinks 2>/dev/null) || {
+  sinks=$(timeout --foreground --kill-after=1 10 pactl -f json list sinks 2>/dev/null \
+    | head -c "$((max_json_bytes + 1))") || {
     echo 'Audio outputs are unavailable' >&2
     exit 3
   }
