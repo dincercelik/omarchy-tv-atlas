@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "id": "dincercelik.tv-atlas",
   "name": "TV Atlas",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "author": "Dincer Celik",
   "license": "MIT",
   "description": "Explore live TV from around the world on a rotatable globe, powered by Famelack's public channel dataset. Plays in mpv with Omarchy media controls.",
