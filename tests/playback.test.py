@@ -96,7 +96,7 @@ class PlaybackTest(unittest.TestCase):
         process = subprocess.Popen([
             "mpv", "--no-config", "--no-video", "--ao=null", "--idle=yes",
             "--loop-playlist=inf", "--network-timeout=2", f"--playlist-start={position}",
-            "--load-unsafe-playlists=no",
+            "--load-unsafe-playlists=no", "--ytdl=no",
             f"--script={script or PROJECT / 'tv-status.lua'}",
             f"--input-ipc-server={self.runtime / 'mpv.sock'}", *urls,
         ], env=self.env, stdout=self.log, stderr=self.log)
@@ -330,9 +330,9 @@ end
         scripts.mkdir()
         for name in ("tv-player", "tv-state", "tv-status.lua", "manifest.json"):
             shutil.copy2(PROJECT / name, scripts / name)
-        # Keep the real CLI and mpv; bypass session networking for the local stream.
+        # Keep the real CLI and mpv; bypass session networking, windows and yt-dlp.
         session = scripts / "tv-session"
-        session.write_text('#!/bin/sh\nexec "$@" --ao=null\n')
+        session.write_text('#!/bin/sh\nexec "$@" --ao=null --vo=null --force-window=no --ytdl=no\n')
         session.chmod(0o700)
         config = root / "config/mpv"
         config.mkdir(parents=True)
