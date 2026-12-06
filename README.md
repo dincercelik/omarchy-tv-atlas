@@ -28,8 +28,8 @@ omarchy plugin add https://github.com/dincercelik/omarchy-tv-atlas.git --enable
 ```
 
 Requires `bubblewrap`, `curl`, `iproute2`, `jq`, `mpv`, `python`,
-`python-dbus`, `python-gobject`, `socat`, `coreutils`, and `util-linux`, which
-ship with Omarchy. YouTube channels also need `yt-dlp`
+`python-dbus`, `python-gobject`, `socat`, `coreutils`, `util-linux`, and
+`wl-clipboard`, which ship with Omarchy. YouTube channels also need `yt-dlp`
 (`omarchy pkg add yt-dlp` if it is missing).
 
 ## Remove
@@ -68,7 +68,9 @@ again. To change that, add your own rule for class `tv-atlas` in
 
 Panel and bar helpers have a 60-second deadline, and background catalog
 refreshes have 90 seconds; when one times out or is canceled, its child
-processes are stopped.
+processes are stopped. Pasting into search runs outside the shell and is
+limited to 4 KiB and two seconds. Copying the track uses the shell's
+clipboard.
 
 ## Tests
 

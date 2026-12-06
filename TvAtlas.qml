@@ -1018,18 +1018,10 @@ Item {
     : playingTrackParts.title
 
   function copyTrack() {
-    if (!trackCopyText || copyProcess.running) return
-    copyProcess.command = ["wl-copy", "--", trackCopyText]
-    copyProcess.running = true
-  }
-
-  Process {
-    id: copyProcess
-    onExited: function(exitCode) {
-      if (exitCode !== 0) return
-      root.trackCopied = true
-      trackCopiedTimer.restart()
-    }
+    if (!trackCopyText) return
+    Quickshell.clipboardText = trackCopyText
+    trackCopied = true
+    trackCopiedTimer.restart()
   }
 
   Timer {
@@ -1623,7 +1615,7 @@ Item {
           elide: Text.ElideRight
         }
 
-        TextField {
+        SearchField {
           id: searchField
           anchors.right: randomButton.left
           anchors.rightMargin: Style.spacing.sm

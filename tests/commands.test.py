@@ -195,6 +195,37 @@ ShellRoot {
                                 capture_output=True, text=True, timeout=4)
         self.assertIn("COMPLETE 1 127 false", result.stdout + result.stderr)
 
+    def test_track_copy_remains_available_after_the_copy_action_returns(self):
+        quickshell = shutil.which("qs") or shutil.which("quickshell")
+        if not quickshell:
+            self.skipTest("Quickshell is unavailable")
+        source = (PROJECT / "TvAtlas.qml").read_text()
+        copy = re.search(r"  function copyTrack\([\s\S]*?\n  \}", source).group()
+        (self.root / "shell.qml").write_text('''import QtQuick
+import Quickshell
+ShellRoot {
+  id: root
+  property string trackCopyText: "日本語 - café"
+  property bool trackCopied: false
+FUNCTION
+  Timer { id: trackCopiedTimer; interval: 1200; onTriggered: root.trackCopied = false }
+  Timer {
+    interval: 100
+    running: true
+    onTriggered: {
+      if (root.trackCopied && Quickshell.clipboardText === root.trackCopyText)
+        console.log("TRACK_COPY_AVAILABLE")
+      Qt.quit()
+    }
+  }
+  Component.onCompleted: copyTrack()
+}
+'''.replace("FUNCTION", copy))
+        environment = headless_environment()
+        result = subprocess.run([quickshell, "--no-color", "-p", str(self.root)], env=environment,
+                                capture_output=True, text=True, timeout=4)
+        self.assertIn("TRACK_COPY_AVAILABLE", result.stdout + result.stderr)
+
 
 if __name__ == "__main__":
     unittest.main()

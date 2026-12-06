@@ -33,6 +33,8 @@ bash -n "$project_dir/tv-fetch" "$project_dir/tv-player" \
 luac -p "$project_dir/tv-status.lua"
 python3 "$project_dir/tests/mpris.test.py"
 python3 "$project_dir/tests/commands.test.py"
+python3 "$project_dir/tests/clipboard.test.py"
+python3 "$project_dir/tests/search-field.test.py"
 node "$project_dir/tests/model.test.mjs"
 node "$project_dir/tests/search-queue.test.mjs"
 python3 "$project_dir/tests/famelack-fetch.test.py"
