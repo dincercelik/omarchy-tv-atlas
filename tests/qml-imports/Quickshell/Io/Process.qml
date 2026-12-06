@@ -4,5 +4,7 @@ QtObject {
   property var command: []
   property bool running: false
   property QtObject stdout
-  signal exited(int exitCode)
+  property QtObject stderr
+  signal exited(int exitCode, int exitStatus)
+  function signal(signum) {}
 }

@@ -150,13 +150,8 @@ refresh_catalog() {
 }
 
 refresh_catalog_in_background() {
-  (
-    exec 9>"$cache_dir/catalog.lock"
-    flock -n 9 || exit 0
-    request_dir=$(mktemp -d "$runtime_dir/fetch.XXXXXX")
-    trap 'rm -rf -- "$request_dir"' EXIT
-    refresh_catalog
-  ) </dev/null >/dev/null 2>&1 &
+  setsid /usr/bin/python3 "$script_dir/tv-run" 90 --independent "$script_dir/tv-fetch" refresh-catalog \
+    </dev/null >/dev/null 2>&1 &
 }
 
 # Make sure a usable catalog exists; refresh a stale one without blocking.
@@ -288,6 +283,11 @@ resolve_channels() {
 
 action=${1:-world}
 case "$action" in
+  refresh-catalog)
+    exec 9>"$cache_dir/catalog.lock"
+    flock -n 9 || exit 0
+    refresh_catalog
+    ;;
   world)
     fetch_world
     ;;

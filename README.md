@@ -66,6 +66,10 @@ that opens it floating and pinned at 600×338 in the bottom-right corner, tagged
 again. To change that, add your own rule for class `tv-atlas` in
 `~/.config/hypr/`. Closing the window stops playback.
 
+Panel and bar helpers have a 60-second deadline, and background catalog
+refreshes have 90 seconds; when one times out or is canceled, its child
+processes are stopped.
+
 ## Tests
 
 ```bash

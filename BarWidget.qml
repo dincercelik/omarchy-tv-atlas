@@ -87,7 +87,7 @@ BarWidget {
     onFileChanged: reload()
   }
 
-  Process {
+  TvProcess {
     id: statusInitProcess
     command: []
     onExited: function(exitCode) {
@@ -95,7 +95,7 @@ BarWidget {
     }
   }
 
-  Process {
+  TvProcess {
     id: actionProcess
     command: []
     onExited: function(exitCode) {
@@ -103,7 +103,7 @@ BarWidget {
     }
   }
 
-  Process {
+  TvProcess {
     id: stopProcess
     command: []
     onExited: function(exitCode) {
@@ -111,7 +111,7 @@ BarWidget {
     }
   }
 
-  Process {
+  TvProcess {
     id: volumeProcess
     property int submittedVolume: -1
     command: []

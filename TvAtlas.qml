@@ -1038,7 +1038,7 @@ Item {
     onTriggered: root.trackCopied = false
   }
 
-  Process {
+  TvProcess {
     id: windowSetupProcess
     command: []
     onExited: function(exitCode) {
@@ -1059,7 +1059,7 @@ Item {
     }
   }
 
-  Process {
+  TvProcess {
     id: statusInitProcess
     command: []
     onExited: function(exitCode) {
@@ -1067,7 +1067,7 @@ Item {
     }
   }
 
-  Process {
+  TvProcess {
     id: fetchProcess
     command: []
     stdout: StdioCollector {
@@ -1159,7 +1159,7 @@ Item {
     }
   }
 
-  Process {
+  TvProcess {
     id: worldExpandProcess
     command: []
     stdout: StdioCollector {
@@ -1202,7 +1202,7 @@ Item {
     }
   }
 
-  Process {
+  TvProcess {
     id: volumeProcess
     property int submittedVolume: -1
     property string output: ""
@@ -1239,7 +1239,7 @@ Item {
     }
   }
 
-  Process {
+  TvProcess {
     id: outputsProcess
     property string output: ""
     property string errorOutput: ""
@@ -1283,7 +1283,7 @@ Item {
     }
   }
 
-  Process {
+  TvProcess {
     id: outputProcess
     property string output: ""
     property string errorOutput: ""
@@ -1307,7 +1307,7 @@ Item {
     }
   }
 
-  Process {
+  TvProcess {
     id: playerActionProcess
     property string action: ""
     property string output: ""
@@ -1335,7 +1335,7 @@ Item {
     }
   }
 
-  Process {
+  TvProcess {
     id: stopProcess
     property string output: ""
     command: []
@@ -1368,7 +1368,7 @@ Item {
     }
   }
 
-  Process {
+  TvProcess {
     id: stateProcess
     property string action: ""
     property string output: ""
@@ -1407,7 +1407,7 @@ Item {
     }
   }
 
-  Process {
+  TvProcess {
     id: historyProcess
     property string output: ""
     property string errorOutput: ""
