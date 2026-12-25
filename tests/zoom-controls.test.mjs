@@ -170,7 +170,7 @@ TestCase {
   const result = spawnSync(runner,
     ["-platform", "offscreen", "-import", directory, "-input", directory], {
       env: { ...process.env, QT_QUICK_BACKEND: "software",
-        QT_NO_XDG_DESKTOP_PORTAL: "1", QT_QPA_PLATFORMTHEME: "" },
+        QT_NO_XDG_DESKTOP_PORTAL: "1", QT_QPA_PLATFORMTHEME: "", QT_FONT_DPI: "" },
       stdio: "inherit",
     })
   if (result.error) throw result.error

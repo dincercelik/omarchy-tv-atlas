@@ -684,7 +684,7 @@ TestCase {
     "89504e470d0a1a0a0000000d4948445200000004000000040806000000a9f19e7e0000001249444154789c63f8dfc0f01f1933902e0000504f27e1eb00f8a50000000049454e44ae426082", "hex"))
   const result = spawnSync("/usr/lib/qt6/bin/qmltestrunner", ["-platform", "offscreen", "-import", directory, "-input", directory], {
     env: { ...process.env, QT_QUICK_BACKEND: "software",
-      QT_NO_XDG_DESKTOP_PORTAL: "1", QT_QPA_PLATFORMTHEME: "" },
+      QT_NO_XDG_DESKTOP_PORTAL: "1", QT_QPA_PLATFORMTHEME: "", QT_FONT_DPI: "" },
     stdio: "inherit",
   })
   if (result.error) throw result.error
