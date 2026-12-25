@@ -56,7 +56,7 @@ node "$project_dir/tests/theme-palette.test.mjs"
 python3 "$project_dir/tests/proxy.test.py"
 python3 "$project_dir/tests/favicon.test.py"
 python3 "$project_dir/tests/playback.test.py"
-QT_QUICK_BACKEND=software QT_NO_XDG_DESKTOP_PORTAL=1 QT_QPA_PLATFORMTHEME= \
+QT_QUICK_BACKEND=software QT_NO_XDG_DESKTOP_PORTAL=1 QT_QPA_PLATFORMTHEME= QT_FONT_DPI= \
   /usr/lib/qt6/bin/qmltestrunner \
   -platform offscreen -input "$project_dir/tests/qml"
 assert_no_match 'playerStatusProcess|refreshPlayerStatus' \
